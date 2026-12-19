@@ -1,0 +1,57 @@
+{
+  "azure_deployment": {
+    "status": "not_verified",
+    "evidence": null,
+    "verified_by": null
+  },
+  "key_vault": {
+    "status": "not_verified",
+    "evidence": null,
+    "verified_by": null
+  },
+  "tls_ingress": {
+    "status": "not_verified",
+    "evidence": null,
+    "verified_by": null
+  },
+  "independent_security_review": {
+    "status": "not_verified",
+    "evidence": null,
+    "verified_by": null
+  },
+  "load_and_resilience": {
+    "status": "not_verified",
+    "evidence": null,
+    "verified_by": null
+  },
+  "monitoring_alerting": {
+    "status": "not_verified",
+    "evidence": null,
+    "verified_by": null
+  },
+  "incident_response_rollback": {
+    "status": "not_verified",
+    "evidence": null,
+    "verified_by": null
+  },
+  "representative_data": {
+    "status": "not_verified",
+    "evidence": null,
+    "verified_by": null
+  },
+  "fresh_holdout": {
+    "status": "not_verified",
+    "evidence": null,
+    "verified_by": null
+  },
+  "feature_parity": {
+    "status": "not_verified",
+    "evidence": null,
+    "verified_by": null
+  },
+  "approved_risk_policy": {
+    "status": "not_verified",
+    "evidence": null,
+    "verified_by": null
+  }
+}

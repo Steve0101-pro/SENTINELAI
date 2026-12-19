@@ -1,0 +1,18 @@
+groups:
+  - name: sentinelai-local
+    rules:
+      - alert: SentinelAIAPIUnavailable
+        expr: up{job="sentinelai-api"} == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: SentinelAI API metrics endpoint is unavailable
+      - alert: ElevatedPredictedFraudRate
+        expr: sentinelai_prediction_fraud_rate_15m > 0.10
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: Predicted fraud rate exceeded the local 10% watch threshold
+          description: Review the dashboard and validate the threshold; this is a starter alert, not a production policy.

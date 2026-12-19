@@ -1,0 +1,19 @@
+simulation:
+  seed: 42
+  transactions: 10000
+  fraud_rate: 0.005
+customers:
+  count: 1000
+merchants:
+  count: 100
+fraud_patterns:
+  card_testing: true
+  account_takeover: true
+  merchant_collusion: true
+streaming:
+  enabled: false
+  batch_size: 100
+  interval_seconds: 1
+drift:
+  enabled: false
+  scenario: normal

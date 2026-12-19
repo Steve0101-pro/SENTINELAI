@@ -1,0 +1,71 @@
+# Secrets and local environment configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python environments, bytecode, and test/type-check caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.pytest-run/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Local databases and database sidecars
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+
+# Downloaded datasets and generated processed data
+ml/data/raw/*
+!ml/data/raw/.gitkeep
+ml/data/interim/*
+!ml/data/interim/.gitkeep
+ml/data/processed/*
+!ml/data/processed/.gitkeep
+ml/data/external/*
+!ml/data/external/.gitkeep
+feature_store/feature_repo/data/*
+!feature_store/feature_repo/data/.gitkeep
+
+# Generated model binaries and machine-produced approval reports
+artifacts/models/*
+!artifacts/models/.gitkeep
+artifacts/reports/*
+!artifacts/reports/.gitkeep
+artifacts/metrics/*
+!artifacts/metrics/.gitkeep
+artifacts/plots/*
+!artifacts/plots/.gitkeep
+artifacts/explanations/*
+!artifacts/explanations/.gitkeep
+
+# Runtime logs and generated workflow state
+logs/*
+!logs/.gitkeep
+airflow/logs/*
+!airflow/logs/.gitkeep
+airflow/airflow.db
+airflow/airflow.cfg
+airflow/webserver_config.py
+airflow/standalone_admin_password.txt
+mlruns/
+mlartifacts/
+*.log
+
+# Notebook and operating-system artifacts
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+desktop.ini

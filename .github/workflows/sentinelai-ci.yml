@@ -1,0 +1,83 @@
+name: SentinelAI CI
+
+permissions:
+  contents: read
+  actions: read
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      protected_data_artifact:
+        description: "Name of a protected artifact containing creditcard.csv"
+        required: false
+        default: ""
+        type: string
+      protected_data_run_id:
+        description: "Workflow run ID that owns the protected artifact"
+        required: false
+        default: ""
+        type: string
+
+jobs:
+  tests:
+    if: github.event_name == 'push' || github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.13"
+
+      - name: Install requirements
+        run: python -m pip install --upgrade pip; python -m pip install -r requirements.txt
+
+      - name: Run pytest
+        run: python -m pytest
+
+  baseline-generation:
+    # Manual-only. Leave both inputs blank to document/skip baseline generation.
+    # The artifact must contain ml/data/raw/creditcard.csv (the 150 MB ULB file).
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      inputs.protected_data_artifact != '' &&
+      inputs.protected_data_run_id != ''
+    runs-on: ubuntu-latest
+    environment: protected-ulb-baseline
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.13"
+
+      - name: Install requirements
+        run: python -m pip install --upgrade pip; python -m pip install -r requirements.txt
+
+      - name: Download protected ULB artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.protected_data_artifact }}
+          path: ml/data/raw
+          run-id: ${{ inputs.protected_data_run_id }}
+          github-token: ${{ github.token }}
+
+      - name: Verify protected ULB CSV
+        run: test -f ml/data/raw/creditcard.csv
+
+      - name: Prepare ULB data
+        run: python scripts/prepare_ulb.py --input ml/data/raw/creditcard.csv
+
+      - name: Train logistic regression
+        run: python scripts/train_logistic_regression.py
+
+      - name: Run production readiness checks
+        run: python scripts/production_readiness.py
